@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>window.RC3D_ACESSO = { plano: "mobim3d" };</script>
+<script src="https://rc3dlabs.com/rc3d-acesso.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Mobim3d — mobiliário paramétrico</title>
@@ -16,6 +19,10 @@
 <div id="carregando">Carregando Mobim3d…<br>(primeira vez pode levar alguns segundos)</div>
 <script type="module">
   const aviso = (t) => { const e = document.getElementById('carregando'); e.classList.remove('ok'); e.innerHTML = t; };
+  await new Promise((ok) => {
+    if (window.RC3D_LIBERADO) return ok();
+    window.addEventListener('rc3d:liberado', ok, { once: true });
+  });
   if (!navigator.gpu) {
     aviso('Este navegador não tem WebGPU.<br>Use o Chrome ou Edge atualizados (desktop), ou o Safari 26+.');
   } else {
